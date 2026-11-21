@@ -11,6 +11,19 @@
 
 ---
 
+## 🌐 Live Public Deployment
+
+The application is deployed live and publicly accessible globally via Cloudflare Edge Network:
+
+- **Live URL:** [https://supplements-armed-football-troy.trycloudflare.com](https://supplements-armed-football-troy.trycloudflare.com)
+- **Status:** 🟢 **Online & Globally Reachable** (Zero-Trust SSL/TLS Tunnel)
+- **Demo Accounts (Password: `Password123!`):**
+  - **Administrator:** `admin@cargotrace.test` (Full System Audit, Master Data CRUD, Global Control Tower)
+  - **Logistics Operator:** `operator@cargotrace.test` (Shipment Operations, Tracking Events, Exception Ticketing)
+  - **Customer:** `customer1@cargotrace.test` (Consignment Tracking, Real-Time In-App Notifications)
+
+---
+
 ## 📌 Executive Summary & Problem Domain
 
 International logistics companies and industrial consignees face significant visibility gaps:
