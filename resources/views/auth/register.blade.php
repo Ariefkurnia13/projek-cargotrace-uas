@@ -1,6 +1,6 @@
 @php($title = 'Create Customer Account')
 <x-guest-layout :title="$title">
-    <form class="space-y-4" action="{{ route('register.post') }}" method="POST">
+    <form class="space-y-4" action="{{ route('register.post', [], false) }}" method="POST">
         @csrf
 
         <div>

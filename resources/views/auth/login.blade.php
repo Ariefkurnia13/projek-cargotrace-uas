@@ -1,6 +1,6 @@
 @php($title = 'Sign In')
 <x-guest-layout :title="$title">
-    <form class="space-y-5" action="{{ route('login.post') }}" method="POST">
+    <form class="space-y-5" action="{{ route('login.post', [], false) }}" method="POST">
         @csrf
 
         <div>

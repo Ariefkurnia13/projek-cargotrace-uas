@@ -129,7 +129,7 @@
                         </span>
 
                         <!-- Logout -->
-                        <form action="{{ route('logout') }}" method="POST" class="inline">
+                        <form action="{{ route('logout', [], false) }}" method="POST" class="inline">
                             @csrf
                             <button type="submit" class="p-2 text-slate-400 hover:text-red-600 hover:bg-red-50 rounded-lg transition" title="Sign Out">
                                 <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
