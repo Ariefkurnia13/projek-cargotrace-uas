@@ -34,6 +34,7 @@ RUN mkdir -p storage/framework/sessions \
 # Create production .env for SQLite
 RUN echo "APP_NAME=CargoTrace" > .env && \
     echo "APP_ENV=production" >> .env && \
+    echo "APP_KEY=" >> .env && \
     echo "APP_DEBUG=true" >> .env && \
     echo "APP_TIMEZONE=UTC" >> .env && \
     echo "APP_URL=https://projek-cargotrace-uas-production.up.railway.app" >> .env && \
