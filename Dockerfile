@@ -23,12 +23,20 @@ WORKDIR /var/www
 # Copy application files
 COPY . .
 
+# Create all required storage directories
+RUN mkdir -p storage/framework/sessions \
+    storage/framework/views \
+    storage/framework/cache/data \
+    storage/logs \
+    bootstrap/cache \
+    database
+
 # Create production .env for SQLite
 RUN echo "APP_NAME=CargoTrace" > .env && \
     echo "APP_ENV=production" >> .env && \
-    echo "APP_DEBUG=false" >> .env && \
+    echo "APP_DEBUG=true" >> .env && \
     echo "APP_TIMEZONE=UTC" >> .env && \
-    echo "APP_URL=http://localhost" >> .env && \
+    echo "APP_URL=https://projek-cargotrace-uas-production.up.railway.app" >> .env && \
     echo "APP_LOCALE=en" >> .env && \
     echo "APP_MAINTENANCE_DRIVER=file" >> .env && \
     echo "BCRYPT_ROUNDS=12" >> .env && \
@@ -51,19 +59,16 @@ RUN echo "APP_NAME=CargoTrace" > .env && \
     echo "GEOCODING_API_TIMEOUT=3" >> .env && \
     echo "GEOCODING_API_BASE_URL=https://nominatim.openstreetmap.org/search" >> .env
 
-# Install dependencies & optimize
+# Install dependencies
 RUN composer install --no-dev --optimize-autoloader --no-interaction
 
 # Generate app key, create SQLite database, run migrations & seed
 RUN php artisan key:generate --force && \
     touch database/database.sqlite && \
-    php artisan migrate:fresh --seed --force && \
-    php artisan config:cache && \
-    php artisan route:cache && \
-    php artisan view:cache
+    php artisan migrate:fresh --seed --force
 
-# Set permissions
-RUN chown -R www-data:www-data /var/www/storage /var/www/bootstrap/cache /var/www/database
+# Set permissions (make everything writable)
+RUN chmod -R 777 storage bootstrap/cache database
 
 # Railway uses PORT env variable (default 8080)
 ENV PORT=8080
