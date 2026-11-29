@@ -14,6 +14,8 @@ use App\Services\ShipmentService;
 use App\Services\TrackingService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use App\Enums\DelaySeverity;
+use Carbon\Carbon;
 
 class ShipmentWebController extends Controller
 {
@@ -112,6 +114,62 @@ class ShipmentWebController extends Controller
 
         return view('shipments.show', compact('shipment', 'timeline', 'locations', 'weatherData'));
     }
+
+    public function edit(Shipment $shipment)
+{
+    $this->authorizeOperator();
+
+    $carriers = Carrier::where('is_active', true)->get();
+
+    return view('shipments.edit', compact('shipment', 'carriers'));
+}
+
+public function update(Request $request, Shipment $shipment)
+{
+    $this->authorizeOperator();
+
+    $validated = $request->validate([
+        'carrier_id' => ['required', 'exists:carriers,id'],
+        'cargo_type' => ['required', 'string', 'max:60'],
+        'total_weight_kg' => ['required', 'numeric', 'min:0.01'],
+        'total_volume_cbm' => ['required', 'numeric', 'min:0.01'],
+        'estimated_arrival' => ['required', 'date'],
+        'notes' => ['nullable', 'string'],
+    ]);
+
+    $eta = Carbon::parse($validated['estimated_arrival']);
+    $expectedArrival = $shipment->expected_arrival;
+
+    $delayMinutes = $eta->greaterThan($expectedArrival)
+        ? $expectedArrival->diffInMinutes($eta)
+        : 0;
+
+    if ($delayMinutes === 0) {
+        $severity = DelaySeverity::NONE;
+    } elseif ($delayMinutes <= 360) {
+        $severity = DelaySeverity::LOW;
+    } elseif ($delayMinutes <= 1440) {
+        $severity = DelaySeverity::MEDIUM;
+    } else {
+        $severity = DelaySeverity::HIGH;
+    }
+
+    $shipment->update([
+        'carrier_id' => $validated['carrier_id'],
+        'cargo_type' => $validated['cargo_type'],
+        'total_weight_kg' => $validated['total_weight_kg'],
+        'total_volume_cbm' => $validated['total_volume_cbm'],
+        'estimated_arrival' => $eta,
+        'notes' => $validated['notes'] ?? null,
+        'is_delayed' => $delayMinutes > 0,
+        'delay_duration_minutes' => $delayMinutes,
+        'delay_severity' => $severity,
+    ]);
+
+    return redirect()
+        ->route('shipments.show', $shipment)
+        ->with('success', 'Shipment updated successfully.');
+}
 
     public function updateStatus(Request $request, Shipment $shipment, ShipmentService $shipmentService)
     {

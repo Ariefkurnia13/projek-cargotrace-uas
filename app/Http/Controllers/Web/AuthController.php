@@ -35,9 +35,20 @@ class AuthController extends Controller
                 ->with('success', 'Welcome back, ' . Auth::user()->name . '!');
         }
 
-        return back()->withErrors([
-            'email' => 'The provided credentials do not match our records.',
-        ])->onlyInput('email');
+        // Periksa apakah email terdaftar
+$user = User::where('email', $credentials['email'])->first();
+
+if ($user) {
+    // Email terdaftar, berarti password salah
+    return back()->withErrors([
+        'password' => 'The password you entered is incorrect.',
+    ])->onlyInput('email');
+}
+
+// Email tidak ditemukan
+return back()->withErrors([
+    'email' => 'This email address is not registered.',
+])->onlyInput('email');
     }
 
     public function showRegister()
