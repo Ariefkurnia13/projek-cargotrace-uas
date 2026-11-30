@@ -48,7 +48,7 @@ class AuthTest extends TestCase
             'password' => 'WrongPassword',
         ]);
 
-        $response->assertSessionHasErrors('email');
+        $response->assertSessionHasErrors('password');
         $this->assertGuest();
     }
 
