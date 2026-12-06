@@ -142,7 +142,16 @@ class ExceptionService
             'exception_id' => $exception->id,
         ]);
 
-        if ($targetStatus === ExceptionStatus::RESOLVED) {
+        if ($targetStatus === ExceptionStatus::INVESTIGATING) {
+            $noteDetail = $notes ? " Notes: {$notes}" : '';
+            InAppNotification::create([
+                'user_id' => $shipment->customer_id,
+                'title' => "Exception Investigating: {$shipment->shipment_number}",
+                'message' => "The exception ({$exception->exception_type->label()}) is now under investigation.{$noteDetail}",
+                'type' => 'EXCEPTION',
+                'link' => "/shipments/{$shipment->id}",
+            ]);
+        } elseif ($targetStatus === ExceptionStatus::RESOLVED) {
             InAppNotification::create([
                 'user_id' => $shipment->customer_id,
                 'title' => "Exception Resolved: {$shipment->shipment_number}",
