@@ -6,7 +6,7 @@
 [![Leaflet](https://img.shields.io/badge/Leaflet-1.9.4-199900?style=for-the-badge&logo=leaflet&logoColor=white)](https://leafletjs.com)
 [![Database](https://img.shields.io/badge/MySQL_8%2B_%2F_SQLite-4479A1?style=for-the-badge&logo=mysql&logoColor=white)](https://mysql.com)
 
-> **Web Programming  — Final Project (UAS)**
+> **Web Programming — Final Project (UAS)**
 > A shipment tracking platform for ocean and air freight, built around a strict lifecycle state machine, deterministic ETA/delay rules, exception management, interactive maps, and a role-protected REST API.
 
 ---
